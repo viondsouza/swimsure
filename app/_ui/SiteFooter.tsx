@@ -12,10 +12,11 @@ export default function SiteFooter() {
           <Link href="/#enquire-parent">Book a free day</Link>
         </nav>
         <p>
-          Bengaluru · © {new Date().getFullYear()} SwimSure ·{" "}
+          SwimSure, Bengaluru. © {new Date().getFullYear()}. Photos by Kevin Paes and others on{" "}
           <a href="https://unsplash.com/photos/1AZzPJWhyMQ" target="_blank" rel="noopener noreferrer">
-            Photos: Kevin Paes and others / Unsplash
+            Unsplash
           </a>
+          .
         </p>
       </div>
       <p className="wrap sources">

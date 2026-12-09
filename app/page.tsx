@@ -2,27 +2,27 @@ import EnquiryForm from "./_ui/EnquiryForm";
 import SiteHeader from "./_ui/SiteHeader";
 import SiteFooter from "./_ui/SiteFooter";
 import SocietyCalculator from "./_ui/SocietyCalculator";
-import Reveal from "./_ui/Reveal";
 
-// Free photo by Kevin Paes on Unsplash (Unsplash License): unsplash.com/photos/1AZzPJWhyMQ
-const PHOTO = "https://images.unsplash.com/photo-1651614158095-b98b6c1da74b?auto=format&fit=crop&q=80";
+// Free photos from Unsplash (Unsplash License). Kevin Paes: unsplash.com/photos/1AZzPJWhyMQ
+const unsplash = (id: string, w: number, h?: number) =>
+  `https://images.unsplash.com/${id}?auto=format&fit=crop&q=75&w=${w}${h ? `&h=${h}` : ""}`;
+const HERO = "photo-1651614158095-b98b6c1da74b";
+const COACH_LINE = "photo-1778145214610-9f3a5efd5760";
+const HANDS_ON = "photo-1778141580411-b651578c5acf";
 
 const WHATSAPP = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(/\D/g, "");
 const waLink = WHATSAPP
   ? `https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hi SwimSure! I'd like to know about swimming lessons in my society.")}`
   : null;
 
-const Check = () => (
-  <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden className="check">
-    <circle cx="10" cy="10" r="10" />
-    <path d="M5.5 10.5l3 3 6-7" />
+const Yes = () => (
+  <svg viewBox="0 0 20 20" width="20" height="20" className="mark mark-yes" role="img" aria-label="Yes">
+    <path d="M4.5 10.5l3.5 3.5 7.5-8" />
   </svg>
 );
-
-const Cross = () => (
-  <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden className="cross">
-    <circle cx="10" cy="10" r="10" />
-    <path d="M7 7l6 6M13 7l-6 6" />
+const No = () => (
+  <svg viewBox="0 0 20 20" width="20" height="20" className="mark mark-no" role="img" aria-label="No">
+    <path d="M6 6l8 8M14 6l-8 8" />
   </svg>
 );
 
@@ -70,7 +70,11 @@ const FAQ: [string, string][] = [
   ],
 ];
 
-const BATCHES = ["5–6 pm", "6–7 pm", "7–8 pm"];
+const LANES = [
+  { time: "5–6 pm", lane: "Lane 1" },
+  { time: "6–7 pm", lane: "Lane 2" },
+  { time: "7–8 pm", lane: "Lane 3" },
+];
 
 export default function Home() {
   return (
@@ -78,110 +82,131 @@ export default function Home() {
       <SiteHeader />
 
       <main id="top">
-        {/* HERO */}
-        <section className="hero">
+        {/* HERO: the class itself, then the offer */}
+        <section className="hero" data-enter>
           <div className="wrap hero-grid">
-            <div>
-              <p className="pill">
-                <span className="dot" aria-hidden /> Pilot opens early 2027 · Bengaluru
-              </p>
-              <h1>
-                The pool is downstairs. <span className="accent">Now the lessons are too.</span>
-              </h1>
-              <p className="lede">
-                Certified swim classes for children aged 5–12 inside your apartment&apos;s own pool, with a coach and a
-                lifeguard at every batch.
-              </p>
-              <div className="hero-ctas">
+            <div className="hero-copy">
+              <p className="hero-note">Pilot opens early 2027 in Bengaluru</p>
+              <h1>Swimming lessons in your society&apos;s own pool</h1>
+              <p className="lede">A certified coach and a lifeguard at every batch, for ages 5 to 12.</p>
+              <div className="hero-actions">
                 <a href="#enquire-parent" className="btn btn-primary">
                   Book a free water-safety day
                 </a>
-                <a href="#enquire-society" className="btn btn-outline">
+                <a href="#enquire-society" className="text-link">
                   I&apos;m on a society committee
                 </a>
               </div>
+              <dl className="hero-facts">
+                <div>
+                  <dt>Per class</dt>
+                  <dd>₹450</dd>
+                </div>
+                <div>
+                  <dt>Per batch</dt>
+                  <dd>Max 10</dd>
+                </div>
+                <div>
+                  <dt>Travel</dt>
+                  <dd>0 km</dd>
+                </div>
+              </dl>
             </div>
             <figure className="hero-photo">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={`${PHOTO}&w=1200`}
-                srcSet={`${PHOTO}&w=640 640w, ${PHOTO}&w=960 960w, ${PHOTO}&w=1400 1400w`}
-                sizes="(max-width: 900px) 100vw, 560px"
+                src={unsplash(HERO, 1200)}
+                srcSet={`${unsplash(HERO, 640)} 640w, ${unsplash(HERO, 960)} 960w, ${unsplash(HERO, 1400)} 1400w`}
+                sizes="(max-width: 900px) 100vw, 50vw"
                 alt="Children practising with kickboards in a pool, with an instructor holding a rescue float"
                 fetchPriority="high"
               />
-              <figcaption className="badge">
-                <Check />
-                Coach + lifeguard, every batch
-              </figcaption>
             </figure>
-          </div>
-
-          <div className="wrap">
-            <ul className="facts" aria-label="Key facts">
-              <li>
-                <b>0 km</b>
-                <span>the class is downstairs</span>
-              </li>
-              <li>
-                <b>2 adults</b>
-                <span>at every batch</span>
-              </li>
-              <li>
-                <b>Max 10</b>
-                <span>children a batch</span>
-              </li>
-              <li>
-                <b>₹450</b>
-                <span>a class</span>
-              </li>
-            </ul>
           </div>
         </section>
 
-        {/* HOW IT WORKS */}
+        {/* HOW IT WORKS: a real sequence, so it is numbered */}
         <section className="section" id="how">
-          <div className="wrap" data-reveal>
-            <p className="eyebrow">How it works</p>
-            <h2>The society gives the pool. We run the swim school.</h2>
-            <ol className="steps">
-              <li>
-                <span className="step-n">1</span>
-                <h3>Your society signs</h3>
-                <p>The committee gives SwimSure the coaching rights and earns 15% of the fees.</p>
-              </li>
-              <li>
-                <span className="step-n">2</span>
-                <h3>We staff the pool</h3>
-                <p>A certified coach and a lifeguard at every batch, fully insured.</p>
-              </li>
-              <li>
-                <span className="step-n">3</span>
-                <h3>Your child swims</h3>
-                <p>Walk downstairs and drop them off. Pay by UPI, get updates on WhatsApp.</p>
-              </li>
+          <div className="wrap split-photo">
+            <figure className="photo">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={unsplash(COACH_LINE, 900, 1100)}
+                srcSet={`${unsplash(COACH_LINE, 600, 733)} 600w, ${unsplash(COACH_LINE, 900, 1100)} 900w`}
+                sizes="(max-width: 900px) 100vw, 45vw"
+                alt="A coach crouched at the pool edge teaching a row of children holding kickboards"
+                loading="lazy"
+              />
+            </figure>
+            <div>
+              <h2>The society gives the pool. We run the swim school.</h2>
+              <ol className="steps">
+                <li>
+                  <h3>Your society signs</h3>
+                  <p>The committee gives SwimSure the coaching rights and earns 15% of the fees.</p>
+                </li>
+                <li>
+                  <h3>We staff the pool</h3>
+                  <p>A certified coach and a lifeguard at every batch, fully insured.</p>
+                </li>
+                <li>
+                  <h3>Your child swims</h3>
+                  <p>Walk downstairs and drop them off. Pay by UPI, get updates on WhatsApp.</p>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        {/* TIMETABLE: the signature, drawn as the pool's own lanes */}
+        <section className="section section-tile" id="timetable" aria-labelledby="tt-h">
+          <div className="wrap">
+            <div className="tt-head">
+              <h2 id="tt-h">Three evenings a week, one lane per batch</h2>
+              <p className="sub">Monday, Wednesday and Friday. Your child joins one batch, grouped by level.</p>
+            </div>
+            <ol className="pool" aria-label="Evening batches">
+              {LANES.map((l) => (
+                <li key={l.lane} className="lane">
+                  <span className="lane-name">{l.lane}</span>
+                  <span className="lane-time">{l.time}</span>
+                  <span className="lane-cap">Up to 10 children, 1 coach, 1 lifeguard</span>
+                </li>
+              ))}
             </ol>
           </div>
         </section>
 
         {/* SAFETY + COMPARISON */}
-        <section className="section alt" id="safety">
-          <div className="wrap" data-reveal>
-            <p className="eyebrow">Safety first</p>
-            <h2>Safe lessons shouldn&apos;t be across the city.</h2>
-            <div className="safety">
-              {SAFETY.map(([t, d]) => (
-                <div key={t}>
-                  <Check />
-                  <h3>{t}</h3>
-                  <p>{d}</p>
-                </div>
-              ))}
+        <section className="section" id="safety">
+          <div className="wrap">
+            <div className="split-photo reverse">
+              <div>
+                <h2>Safe lessons shouldn&apos;t be across the city</h2>
+                <ul className="promises">
+                  {SAFETY.map(([t, d]) => (
+                    <li key={t}>
+                      <h3>{t}</h3>
+                      <p>{d}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <figure className="photo">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={unsplash(HANDS_ON, 900, 1000)}
+                  srcSet={`${unsplash(HANDS_ON, 600, 667)} 600w, ${unsplash(HANDS_ON, 900, 1000)} 900w`}
+                  sizes="(max-width: 900px) 100vw, 45vw"
+                  alt="A coach in the water supporting a child learning to float"
+                  loading="lazy"
+                />
+              </figure>
             </div>
 
             <div className="compare-wrap">
               <table className="compare">
-                <caption className="sr-only">How SwimSure compares</caption>
+                <caption>How SwimSure compares</caption>
                 <thead>
                   <tr>
                     <td />
@@ -198,19 +223,7 @@ export default function Home() {
                       <th scope="row">{label}</th>
                       {cells.map((c, i) => (
                         <td key={i} className={i === 0 ? "us" : undefined}>
-                          {c === true ? (
-                            <>
-                              <Check />
-                              <span className="sr-only">Yes</span>
-                            </>
-                          ) : c === false ? (
-                            <>
-                              <Cross />
-                              <span className="sr-only">No</span>
-                            </>
-                          ) : (
-                            c
-                          )}
+                          {c === true ? <Yes /> : c === false ? <No /> : c}
                         </td>
                       ))}
                     </tr>
@@ -221,45 +234,25 @@ export default function Home() {
           </div>
         </section>
 
-        {/* PRICE */}
-        <section className="section" id="price">
-          <div className="wrap price-grid" data-reveal>
+        {/* PRICE: the offer, set big */}
+        <section className="section section-deck" id="price">
+          <div className="wrap price">
             <div>
-              <p className="eyebrow">Price</p>
-              <h2>One simple monthly plan</h2>
-              <p className="sub">Less than the ₹525 a class a top academy charges, and no driving.</p>
-              <div className="timetable">
-                <p className="tt-title">Evening batches</p>
-                <div className="tt-days" aria-label="Days">
-                  <span>Mon</span>
-                  <span>Wed</span>
-                  <span>Fri</span>
-                </div>
-                <div className="tt-batches" aria-label="Times">
-                  {BATCHES.map((b) => (
-                    <span key={b}>{b}</span>
-                  ))}
-                </div>
-                <p className="tt-note">Your child joins one batch, three evenings a week.</p>
-              </div>
-            </div>
-            <div className="price-card">
-              <p className="price-big">
-                ₹5,400<span> / month</span>
+              <h2>One monthly plan</h2>
+              <p className="price-figure">
+                ₹5,400<span>a month</span>
               </p>
-              <p className="price-sub">12 classes · ₹450 a class · pay by UPI</p>
+              <p className="sub">
+                12 classes, ₹450 each, paid by UPI. Less than the ₹525 a class a top academy charges, and no driving.
+              </p>
+            </div>
+            <div className="price-side">
               <ul className="ticks">
-                <li>
-                  <Check /> 12 classes, grouped by level
-                </li>
-                <li>
-                  <Check /> Coach + lifeguard at every class
-                </li>
-                <li>
-                  <Check /> Free water-safety day first
-                </li>
+                <li>12 classes, grouped by level</li>
+                <li>Coach and lifeguard at every class</li>
+                <li>A free water-safety day first</li>
               </ul>
-              <a href="#enquire-parent" className="btn btn-primary btn-block">
+              <a href="#enquire-parent" className="btn btn-primary">
                 Book a free water-safety day
               </a>
               <p className="fine">Fees shown before GST.</p>
@@ -267,28 +260,21 @@ export default function Home() {
           </div>
         </section>
 
-        {/* SOCIETIES */}
-        <section className="section dark" id="societies">
-          <div className="wrap split" data-reveal>
+        {/* SOCIETIES: the one deep band */}
+        <section className="section section-deep" id="societies">
+          <div className="wrap split">
             <div>
-              <p className="eyebrow">For society committees</p>
-              <h2>Your pool, made safe and earning.</h2>
+              <h2>For society committees: your pool, made safe and earning</h2>
               <ul className="ticks">
-                <li>
-                  <Check /> A trained lifeguard at every batch
-                </li>
-                <li>
-                  <Check /> 15% of all fees to the society fund
-                </li>
-                <li>
-                  <Check /> Zero cost, insured, 1-year written agreement
-                </li>
+                <li>A trained lifeguard at every batch</li>
+                <li>15% of all fees to the society fund</li>
+                <li>Zero cost, insured, 1-year written agreement</li>
               </ul>
-              <blockquote className="callout">
-                <b>Why it matters:</b> in Aug 2024 the Karnataka High Court sent a Bengaluru society&apos;s office
-                bearers to trial after a 9-year-old drowned in their unguarded pool.
-              </blockquote>
-              <a href="#enquire-society" className="btn btn-primary">
+              <p className="court">
+                In Aug 2024 the Karnataka High Court sent a Bengaluru society&apos;s office bearers to trial after a
+                9-year-old drowned in their unguarded pool.
+              </p>
+              <a href="#enquire-society" className="btn btn-light">
                 Bring SwimSure to our pool
               </a>
             </div>
@@ -298,8 +284,7 @@ export default function Home() {
 
         {/* FAQ */}
         <section className="section" id="faq">
-          <div className="wrap narrow" data-reveal>
-            <p className="eyebrow">FAQ</p>
+          <div className="wrap faq-grid">
             <h2>Questions parents ask</h2>
             <div className="faq">
               {FAQ.map(([q, a]) => (
@@ -313,13 +298,12 @@ export default function Home() {
         </section>
 
         {/* FORM */}
-        <section className="section alt enquire" id="enquire">
+        <section className="section section-deck enquire" id="enquire">
           <span id="enquire-parent" className="anchor" />
           <span id="enquire-society" className="anchor" />
           <span id="enquire-coach" className="anchor" />
-          <div className="wrap split top" data-reveal>
+          <div className="wrap split top">
             <div>
-              <p className="eyebrow">Get started</p>
               <h2>Save your child&apos;s spot</h2>
               <p className="sub">
                 Fill this in and you&apos;ll get a confirmation email straight away. We call back within one working
@@ -330,14 +314,7 @@ export default function Home() {
                   &ldquo;12 years in the water: I know who to hire, and what safe looks like.&rdquo;
                 </blockquote>
                 <figcaption>
-                  <span className="avatar" aria-hidden>
-                    VD
-                  </span>
-                  <span>
-                    <b>Vion Dsouza</b>, founder
-                    <br />
-                    State-level competitive swimmer for 12 years
-                  </span>
+                  <b>Vion Dsouza</b>, founder. State-level competitive swimmer for 12 years.
                 </figcaption>
               </figure>
             </div>
@@ -347,8 +324,6 @@ export default function Home() {
           </div>
         </section>
       </main>
-      <Reveal />
-
       <SiteFooter />
 
       {/* Phones: booking button always within reach */}

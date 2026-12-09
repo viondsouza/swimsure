@@ -41,8 +41,8 @@ export default function EnquiryForm() {
     return (
       <div className="form-done" role="status">
         <svg viewBox="0 0 48 48" width="48" height="48" aria-hidden>
-          <circle cx="24" cy="24" r="22" fill="#2a6fd6" />
-          <path d="M14 25 l7 7 l13 -15" fill="none" stroke="#fff" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+          <circle cx="24" cy="24" r="22" fill="var(--harbour)" />
+          <path d="M14 25 l7 7 l13 -15" fill="none" stroke="var(--paper)" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
         <h3>You&apos;re in.</h3>
         <p>{state.message}</p>

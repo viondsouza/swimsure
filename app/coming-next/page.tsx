@@ -28,7 +28,6 @@ export default function ComingNext() {
           <div className="wrap">
             <div className="pipe-head">
               <div>
-                <p className="eyebrow">Coming next</p>
                 <h1>More ways to use the pool downstairs.</h1>
                 <p className="sub">
                   Children&apos;s classes come first. Once they run well, these are in our pipeline. Tap the ones
@@ -45,7 +44,7 @@ export default function ComingNext() {
               </ol>
             </div>
             <ul className="pipe-grid">
-              {PIPELINE.map((p) => (
+              {PIPELINE.map((p, i) => (
                 <li key={p.slug} className="pipe-card">
                   <div className="pipe-photo">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -54,7 +53,8 @@ export default function ComingNext() {
                       srcSet={`${img(p.photo, 420)} 420w, ${img(p.photo, 640)} 640w, ${img(p.photo, 900)} 900w`}
                       sizes="(max-width: 700px) 100vw, (max-width: 1000px) 50vw, 360px"
                       alt={p.alt}
-                      loading="lazy"
+                      loading={i < 3 ? "eager" : "lazy"}
+                      fetchPriority={i === 0 ? "high" : undefined}
                       decoding="async"
                     />
                     <span className={`stage stage-${p.stage.toLowerCase()}`}>{p.stage}</span>
@@ -63,7 +63,7 @@ export default function ComingNext() {
                     <h3>{p.title}</h3>
                     <p>{p.text}</p>
                     <Link href={`/#interest-${p.slug}`} className="pipe-link">
-                      I&apos;m interested <span aria-hidden>→</span>
+                      I&apos;m interested
                     </Link>
                   </div>
                 </li>
